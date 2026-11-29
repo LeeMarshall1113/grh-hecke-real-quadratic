@@ -1,0 +1,12 @@
+{
+  "title": "Extending Alpöge's method to Hecke L-functions of real quadratic fields: a conditional reduction",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {"name": "Marshall, Lee", "affiliation": "Independent researcher"}
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "description": "A conditional reduction, written out on paper, extending Levent Alpöge's proof of GRH for Dirichlet L-functions to the Riemann hypothesis for the Dedekind zeta function of a CM abelian extension of a real quadratic field F (totally odd and totally even Hecke characters of F, and zeta_F). It holds if the cited external results hold as stated and the listed porting lemmas hold; the open verification items are listed in PAPER.md. Not peer reviewed and not checked in Lean.",
+  "keywords": ["generalized Riemann hypothesis", "Hecke L-functions", "real quadratic fields"]
+}

@@ -1,0 +1,15 @@
+VERDICT: **(a) `span_short′` FIXABLE. (b) `indexLe′` FIXABLE. Splitting at \(\ell\mid N\mathfrak a\) CLOSED.** The theorem statements survive. F16 misstates two parts of the proof.
+
+STRONGEST OBJECTION: F16:120–123 charges the index to \(\ell^{g_\ell}\), where \(g_\ell=\lfloor\mathrm{gain}_\ell-\mathrm{err}_\ell\rfloor\) can be negative. That exponent normalizes the gauge. The index proof uses a separate \(j\in\mathbf N\) with \(j\le \mathrm{err}_\ell\dim_{\mathbf C}\mathrm{SourceForm}\). [ShortAndEnough.lean:304–379](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L304)
+
+CHANGES:
+
+1. **(a) Span.** At F16:35 use all ring endomorphisms \(\sigma:\mathbf C\to^+\!*\mathbf C\), as in `ShortAndEnough:255`. At F16:45–46 remove \(c\) after `scaledInclusion`; lines 217–225 already cancel it. Use the existing short-form span and `span_mono` at 259, then the composite-lift bound, good-projection bound and gain cancellation at 273–286. The source span itself requires the conductor change at `ShortColumns:987–994`, including the numerical inequality at 990–992. `F7-PRIMES-CONDUCTOR.md:146` supplies its bound with \(\delta q_1d\). [ShortAndEnough.lean:217–286](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L217)
+
+2. **(b) Index.** Replace F16:120–123 with the colength witness from `ShortAndEnough:74–83,348–368`, then sum the error budget over primes and use `indexLe_card_mul` at 373–379. The twist test already quantifies only over coprime levels (`IntegralTargetForms:90–93`). The good projection preserves integrality by its algebraic-integer coefficients and integral right translates (`ArchimedeanSize:480–517`). \(Y_m\) is standard globally (`Rows:248–270`).
+
+3. **Dependencies.** F23 supplies the twisted lattice and evaluation steps at 83–119 and 123–197, including \(v(c'\tau)=v(a\bar a)\). Delete F16:75’s claim that the change in \(c'\) is a unit at the support. The seesaw scalar is a different scalar, canceled by `scaledInclusion`. The uniform size bound comes from the residue count at `SeesawIdentity:634–654`. The upper-chain divisibility port uses the existing field inputs in `RB1F-FILLING.md:40–69`, `RB1G-DELTA-N.md:139–150` and `F4-PARTNER.md:116–149`. I found no new Route B obligation there.
+
+4. **Splitting.** The specified \(\delta\) gives \(\ell\mid3\delta\Rightarrow\ell\mid q_0\) (`RB1G-DELTA-N.md:73–90`). `FieldsAndPlaces:64–88,119–150` gives \(d\equiv-1\bmod4\ell\), including \(d\equiv7\bmod8\) at 2. `Existence:581` excludes \(\ell=N\). Thus the split-prime branch of `LocalDivisibility:419–436` gives zero error and gain. [FieldsAndPlaces.lean:64–150](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L64)
+
+UNSURE ABOUT: The assembled Lean port. `PAPER.md:33` should qualify paper closure by the named field inputs and the proof corrections above.
