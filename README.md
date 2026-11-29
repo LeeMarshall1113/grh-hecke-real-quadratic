@@ -8,6 +8,7 @@
 - No human expert has refereed the argument yet.
 - Alpöge's `WeilData` uses a global generator of the different, which need not exist here. Its idelic replacement (method/F13-R1E-DIFFERENT.md, F14-DELTA-SIZE.md) is closed on paper after two hostile reviews, but not checked in Lean. See PAPER.md Theorem B.
 - Characters of mixed signature at the two real places are **not** covered.
+- v1.1 adds corollaries (PAPER.md §1.1), conditional exactly as Theorem B: GRH for the Artin L-functions of Galois extensions of ℚ that are totally real or CM and abelian over a real quadratic field; RH for ζ_F of every totally real cubic field; RH for ζ_M of every quartic M that is totally real or CM with a real quadratic subfield. The status is unchanged. See `CHANGELOG.md`.
 
 **Contents.**
 - `PAPER.md`: the entry point. It contains the main results, the status, every external input, and the table of ported steps (§3).

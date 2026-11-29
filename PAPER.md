@@ -14,7 +14,7 @@ Alpöge's proof of GRH for Dirichlet L-functions uses that its auxiliary CM fiel
 - the non-abelian Galois bookkeeping;
 - an idelic substitute for a principal generator of the different, in the WeilData construction (F13, F14) and in the filling data (Route B).
 
-With these we reduce the Riemann hypothesis for ζ_{L₀}, where L₀ is a CM abelian extension of a real quadratic field F, to a short list of explicitly stated porting items (Theorem B). L₀ is chosen to contain the field cut out by any given totally odd or totally even Hecke character χ of F, so the reduction covers L(s,χ) for all such χ. (ζ_F and the Galois-invariant χ already follow from Alpöge's Dirichlet theorem.) We are working on the open items and invite collaboration on them.
+With these we reduce the Riemann hypothesis for ζ_{L₀}, where L₀ is a CM abelian extension of a real quadratic field F, to a short list of explicitly stated porting items (Theorem B). L₀ is chosen to contain the field cut out by any given totally odd or totally even Hecke character χ of F, so the reduction covers L(s,χ) for all such χ. (ζ_F and the Galois-invariant χ already follow from Alpöge's Dirichlet theorem.) Section 1.1 (added in v1.1) records consequences, conditional exactly as Theorem B: GRH for the Artin L-functions of Galois extensions of ℚ that are totally real or CM and abelian over a real quadratic field, and RH for ζ_F of every totally real cubic field and of every quartic field that is totally real or CM with a real quadratic subfield. We are working on the open items and invite collaboration on them.
 
 ## 1. Main results
 
@@ -73,6 +73,64 @@ The three load-bearing chain statements are written out exactly in F10-CHAIN-STA
 With the Poisson quotient w_gen restored (F12 §1), the composed check from sieve through filling to the main inequality matches constant for constant, assuming the unverified items listed in the Status note; G2's pairing bound and discriminant ratio are exact identities. logLevelMin and `Fits′` are as restated in F12 §2. Two earlier passages are superseded: RP-ROUTE-B (I3) and RB2 §1 main term. The parameter order is: χ, then H̃, then q₀ (with 2·cond(M_ab) | q₀, rad(disc H̃) | q₀ and q₀ ≥ C(H̃)), then δ := |disc H̃(ζ_{q₀′})|, then d, then x.
 
 *Scope.* Under (I) and (II), the method gives RH for ζ_{L₀}, L₀ = H̃(ζ_{q₀}). Characters with mixed signs at the two real places are not covered, because E must be CM (MISREADING-AUDIT (a)).
+
+### 1.1 Corollaries (added in v1.1)
+
+*Conditionality.* Lemma 1.1 is elementary and unconditional. Corollaries 1.2–1.5 are deduced from Theorem B and are conditional exactly as it is: they assume (I) and (II), including the WeilData step, and use nothing else beyond class field theory and Artin formalism. They are proved no more than Theorem B is, and the Status note above applies to them unchanged. Lemma 1.1 and Corollary 1.2 passed a hostile review (Fable); Corollaries 1.3–1.5 passed a hostile review (Fable) and a referee read (Codex), whose fixes are adopted. Nothing here is machine-checked.
+
+*Notation.* F is real quadratic, with discriminant d_F, real places v₁, v₂ and Gal(F/ℚ) = ⟨σ⟩. For a finite abelian L/F, c_i ∈ Gal(L/F) is the complex conjugation at v_i. A character θ of Gal(L/F) is a finite-order Hecke character of F, and θ(c_i) = θ_{v_i}(−1) is its sign at v_i.
+
+**Lemma 1.1** (signature lemma). Let L/F be finite abelian with G = Gal(L/F). The following are equivalent:
+1. every character of G is totally odd or totally even;
+2. c₁ = c₂ in G;
+3. L is totally real or CM.
+
+If L is the narrow ray class field mod 𝔪, so that G = Cl⁺_F(𝔪), they are also equivalent to:
+4. there is a totally positive unit u of O_F with u ≡ −1 mod 𝔪.
+
+In general the characters satisfying (1) are those of G/⟨c₁c₂⟩, and L^{c₁c₂} is the largest subextension that is totally real or CM. For the narrow ring class field of any order O ⊆ O_F, c₁ = c₂ always. In particular this holds for the narrow Hilbert class field.
+
+*Proof.*
+- **(1)⇔(2).** θ(c_i) is the sign of θ at v_i, and the characters of G separate its points.
+- **(2)⇒(3).** If c₁ = c₂ = 1, both real places split completely and L is totally real. If c₁ = c₂ = c ≠ 1, both split completely in L^c, so L^c is totally real, while every place of L above v₁ or v₂ is complex and [L : L^c] = 2. So L is CM.
+- **(3)⇒(2).** In a CM field, complex conjugation is the same automorphism under every complex embedding. In a totally real field each c_i = 1.
+- **(2)⇔(4).** c₁c₂ is the class of the idele that is −1 at both real places and 1 elsewhere. Multiplying by the principal idele −1, it is also the class of the idele −1 at every finite place. Choose γ ∈ O_F with γ ≡ −1 mod^× 𝔪 and γ totally positive. Then c₁c₂ is the class of (γ)^{−1} in Cl⁺_F(𝔪). That class is trivial iff (γ) = (δ) with δ ≡ 1 mod^× 𝔪 and δ totally positive, that is, iff u = γ/δ is a totally positive unit with u ≡ −1 mod 𝔪. (The case 𝔪 | 2 is u = 1.)
+- **Ring class fields.** P⁺(O) contains every (γ) with γ totally positive and γ congruent mod f to a rational integer prime to f, where f is the conductor of O. The γ above qualifies, since −1 ∈ ℤ.
+- **Examples** (checked by hand in the review). For F = ℚ(√2) and 𝔪 = (3), ε⁴ = 17 + 12√2 ≡ −1 mod 3 and ε⁴ ≫ 0, so every character of Cl⁺_F(3) is totally odd or totally even. For F = ℚ(√3) and 𝔪 = (5), ε = 2 + √3 has ε³ = 26 + 15√3 ≡ 1 mod 5, so the totally positive units never reach −1 mod 5, and characters of mixed signature occur. ∎
+
+*What is new.* Nothing: this is elementary class field theory. We record it because it says exactly which abelian L/F Theorem B reaches.
+
+**Corollary 1.2** (Artin L-functions over ℚ; conditional as Theorem B). Assume (I), (II) and the WeilData step. Let L/ℚ be Galois with F ⊆ L, L/F abelian, and L totally real or CM. Then for every representation ρ of Gal(L/ℚ), every zero of the Artin L-function L(s, ρ) with 0 < Re s < 1 has Re s = 1/2.
+
+*Proof.* Let A = Gal(L/F). It is abelian of index 2 in G = Gal(L/ℚ). It suffices to treat irreducible ρ, since L-functions of sums are products. Let θ be a character of A occurring in ρ|_A. By Frobenius reciprocity ρ ⊆ Ind_A^G θ, so dim ρ ≤ 2.
+- **dim ρ = 1.** ρ factors through the abelian group Gal(L^{ab}/ℚ), so by Kronecker–Weber L(s, ρ) is a primitive Dirichlet L-function, and Alpöge's theorem applies.
+- **dim ρ = 2.** Then ρ = Ind_A^G θ with θ ≠ θ^σ, and L(s, ρ) = L(s, θ) by Artin formalism, with θ read as a primitive Hecke character of F by Artin reciprocity. By Lemma 1.1, θ is totally odd or totally even, so Theorem B applies. ∎
+
+*Remarks.*
+- Artin's holomorphy conjecture for these G is classical and unconditional: every irreducible ρ is one-dimensional or induced from a character of A, so L(s, ρ) is entire by Hecke (for ρ ≠ 1). Only GRH needs Theorem B.
+- The groups G have an abelian subgroup of index 2, and need not be non-abelian: L = ℚ(ζ₅) ⊃ F = ℚ(√5) satisfies the hypotheses with G cyclic of order 4. For the narrow ring class fields of F, conjugation by a lift of σ acts on A by inversion, so G is non-abelian as soon as A has an element of order greater than 2. The paper's own L₀ = H̃(ζ_{q₀}) is covered too, and is non-abelian over ℚ whenever H̃ is.
+- If L/F is abelian and L is totally real or CM but L/ℚ is not Galois, apply the corollary to the Galois closure L·L^σ. It is again abelian over F and again totally real or CM.
+- For irreducible ρ of dimension 2, ρ(c) = ±1 for complex conjugation c, because θ is totally odd or totally even. So these ρ are of the type attached to Maass forms of eigenvalue 1/4, not to holomorphic weight-one forms; the latter come from θ of mixed signature, which are not covered.
+
+*What is new.* Alpöge's theorem supplies GRH for the one-dimensional Artin factors. For the groups in this corollary, the two-dimensional irreducible factors are covered by Theorem B under its stated hypotheses. The corollary is Theorem B restated in the language of Artin L-functions: immediate from Theorem B, and the most quotable form of it.
+
+**Corollary 1.3** (totally real cubic fields; conditional as Theorem B). Assume (I), (II) and the WeilData step. Let F be a totally real cubic field (in this corollary only, F is cubic and the real quadratic field is K). Then every zero of ζ_F with 0 < Re s < 1 has Re s = 1/2.
+
+*Proof.* If F/ℚ is cyclic, ζ_F is a product of Dirichlet L-functions and Alpöge's theorem applies. Otherwise D_F > 0 is not a square, the Galois closure N = F(√D_F) is totally real with group S₃, and K = ℚ(√D_F) is real quadratic with Gal(N/K) cyclic of order 3. By Artin formalism ζ_F = ζ·L(s, ψ), where ψ is a character of order 3 of Gal(N/K), read as a primitive Hecke character of K. ψ is totally even, since ψ_v(−1) = ±1 has order dividing 3, and ψ^σ = ψ̄ ≠ ψ. Theorem B applies to ψ, and Alpöge's theorem to ζ. ∎
+
+*What is new.* Nothing beyond Theorem B: this is Corollary 1.2 applied to N, and the factorisation is classical (Hasse). We state it because it is the simplest non-abelian case: ζ_F/ζ is the L-function of a dihedral Maass form, a two-dimensional factor that lies outside the direct Dirichlet factorisation. It uses only the totally even case of Theorem B. Complex cubic fields are not covered: there the same induction is from the imaginary quadratic field ℚ(√D_F).
+
+**Corollary 1.4** (quartic fields; conditional as Theorem B). Assume (I), (II) and the WeilData step. Let M be a quartic field that is totally real or CM and has a real quadratic subfield k. Then every zero of ζ_M with 0 < Re s < 1 has Re s = 1/2. In particular this holds for every quartic CM field, taking k its maximal totally real subfield.
+
+*Proof.* Artin formalism in the two quadratic extensions gives ζ_M(s) = ζ_k(s)L(s, χ_{M/k}) = ζ(s)L(s, χ_k)L(s, χ_{M/k}). At each real place of k the local character is trivial if the place splits in M and is the sign character if it becomes complex, so χ_{M/k} is totally even when M is totally real and totally odd when M is CM. If M/ℚ is Galois, its group is C₄ or V₄; the character of Gal(M/k) extends in exactly two ways to Gal(M/ℚ), and Artin induction gives L(s, χ_{M/k}) = L(s, η₁)L(s, η₂) with η₁, η₂ the corresponding primitive Dirichlet characters, so Alpöge's theorem applies to every factor. Otherwise the non-trivial automorphism σ of k/ℚ exchanges M with a distinct quadratic extension of k, so χ_{M/k}^σ ≠ χ_{M/k}; Theorem B applies to L(s, χ_{M/k}) and Alpöge's theorem to the other two factors. (A quartic whose Galois closure has cyclic group is itself Galois. In the non-Galois case the closure MM^σ has group V₄ over k and D₄ over ℚ, and is totally real in the even case and CM in the odd case.) ∎
+
+*What is new.* Only the non-Galois cases go beyond Alpöge. They have group D₄ and use the two-dimensional Artin factor supplied by Corollary 1.2 for the Galois closure. Quartic fields of signature (2,1), and quartic fields without a quadratic subfield (groups A₄ and S₄), are not covered.
+
+**Corollary 1.5** (subfields; conditional as Theorem B). Assume (I), (II) and the WeilData step. Let N/ℚ be Galois, totally real or CM, with Gal(N/ℚ) having an abelian subgroup of index 2. Then ζ_M satisfies RH for every subfield M ⊆ N.
+
+*Proof.* Write G = Gal(N/ℚ) and H = Gal(N/M). If G is abelian, every irreducible Artin factor is a Dirichlet L-function and Alpöge's theorem applies. Otherwise choose an abelian subgroup A of index 2. If N is totally real, K = N^A is real quadratic. If N is CM, its maximal totally real subfield N⁺ is preserved by G, so the non-identity element c of Gal(N/N⁺) is central; c ∉ A would make G = A × ⟨c⟩ abelian, so c ∈ A and K = N^A ⊆ N⁺ is real quadratic. Corollary 1.2 applies with F = K. Artin formalism gives ζ_M(s) = ∏_{ρ ∈ Irr(G)} L(s, ρ)^{dim ρ^H}, the multiplicities of the permutation representation on G/H. The trivial representation occurs once and gives ζ(s). Every other factor is entire, its representation being one-dimensional or induced from a non-trivial character of A, so every zero of ζ_M in 0 < Re s < 1 is a zero of one of the factors. ∎
+
+*Remark.* The non-Galois cases of Corollaries 1.3 and 1.4 follow by taking the Galois closure, with group S₃ and D₄ respectively. The totally real or CM hypothesis provides the uniform parity used in the proof. For a D₄ quartic M of signature (2,1), one real place of its quadratic subfield k splits and the other becomes complex, so χ_{M/k} has mixed signature and Theorem B does not apply to that factor. Sources: the working notes P1-COROLLARIES and P3-CUBIC-QUARTIC-COROLLARIES (not included in this version), with the fixes of their hostile reviews (P1-REVIEW-FABLE, P3-REVIEW-FABLE) and of the Codex referee report [reviews/CODEX-COROLLARIES-REVIEW-2026-11-29.md](reviews/CODEX-COROLLARIES-REVIEW-2026-11-29.md) adopted.
 
 ## 2. Method
 
