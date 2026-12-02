@@ -132,6 +132,24 @@ In general the characters satisfying (1) are those of G/⟨c₁c₂⟩, and L^{c
 
 *Remark.* The non-Galois cases of Corollaries 1.3 and 1.4 follow by taking the Galois closure, with group S₃ and D₄ respectively. The totally real or CM hypothesis provides the uniform parity used in the proof. For a D₄ quartic M of signature (2,1), one real place of its quadratic subfield k splits and the other becomes complex, so χ_{M/k} has mixed signature and Theorem B does not apply to that factor. Sources: the working notes P1-COROLLARIES and P3-CUBIC-QUARTIC-COROLLARIES (not included in this version), with the fixes of their hostile reviews (P1-REVIEW-FABLE, P3-REVIEW-FABLE) and of the Codex referee report [reviews/CODEX-COROLLARIES-REVIEW-2026-11-29.md](reviews/CODEX-COROLLARIES-REVIEW-2026-11-29.md) adopted.
 
+## Related work (added in v1.2)
+
+On 2026-11-29 at 18:43 UTC, AxiomMath published a Lean 4 proof of the extended Riemann hypothesis for the Dedekind zeta function of every totally real field. It also covers totally even or totally odd ray-class characters of totally real fields, Dirichlet characters composed with the norm over totally real and CM fields, and fields with central complex conjugation. [AxiomMath repository](https://github.com/AxiomMath/erh-totally-real)
+
+Like ours, their proof builds on Alpöge’s Lean proof of GRH for Dirichlet L-functions. The Lean proof uses three published theorems as axioms.
+
+- The averaged Colmez conjecture (Yuan–Zhang).
+- The Brumer–Stark conjecture (Dasgupta–Kakde).
+- Its integral form at 2 (Dasgupta–Kakde–Silliman–Wang).
+
+Our Theorem B appears to be the degree-two case of AxiomMath’s `totallyReal_uniformSign`. Our v1.1 corollaries follow from their results in the same way. Their result is strictly more general and is formalized in Lean relative to those three theorems.
+
+Baiying Liu submitted v1 of *On the Generalized Riemann Hypothesis for Totally Real and CM Fields* (arXiv:2612.00545 [math.NT]) on 2026-11-30 at 23:30:50 UTC. The paper states its theorems unconditionally. Theorem 1.1 gives RH for the Dedekind zeta function of every totally real or CM field. Theorem 1.2(a) gives the corresponding zero and pole statement for Artin L-functions of Galois extensions whose top field is totally real or CM. [Liu’s paper](https://arxiv.org/abs/2612.00545)
+
+For a finite-order Hecke character of a totally real field, Liu’s Theorem 1.2(b) says that the cyclic field it cuts out is totally real or CM exactly when the signs at all real places agree. It gives GRH for those characters and their imaginary norm twists, with a parallel result over CM fields. Theorem 1.2(b) contains the CM-descent equivalence we used and the uniform-sign case of our Theorem B. Liu’s results are more general.
+
+Our v1.0 (commit `7d8a7dff`) was public on 2026-11-29 at 02:33 UTC (9:33 p.m. EST on November 28). We recommend both the AxiomMath development and Liu’s paper to readers.
+
 ## 2. Method
 
 We follow Alpöge's proof of GRH for Dirichlet L-functions (Lean development lsernau/grh-lean; remark at alpo.ge/remark.pdf), with E = K(ζ_{q₁}) replaced by E = H̃·K(ζ_{q₁}). Here K = ℚ(√−d) as in the original (forced: EXTENSION-STAGE1), and H̃ is the Galois closure of the field cut out by χ. For totally odd χ that field is CM; for totally even χ it is totally real, and the cyclotomic compositum L₀ = H̃(ζ_{q₀}) supplies the CM field.
