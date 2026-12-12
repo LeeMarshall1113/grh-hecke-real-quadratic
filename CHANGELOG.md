@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1 (2026-12-12)
+
+- **Related work:** added one paragraph crediting OpenAI's manuscript *The extended Riemann hypothesis for Dedekind zeta functions* (dated 2026-12-11, added to openai/math on 2026-12-12), which states ERH for every number field unconditionally and, if correct, contains all of our results.
+- **Unchanged:** all theorems, statuses and proofs.
+
 ## v1.2 (2026-12-02)
 
 - **Added a Related work section** to PAPER.md, before §2. It credits AxiomMath's Lean development erh-totally-real (2026-11-29 18:43 UTC) and Baiying Liu, arXiv:2612.00545 (v1, 2026-11-30 23:30:50 UTC). Both contain the uniform-sign case of Theorem B and are more general. Dates are stated factually.

@@ -148,7 +148,9 @@ Baiying Liu submitted v1 of *On the Generalized Riemann Hypothesis for Totally R
 
 For a finite-order Hecke character of a totally real field, Liu’s Theorem 1.2(b) says that the cyclic field it cuts out is totally real or CM exactly when the signs at all real places agree. It gives GRH for those characters and their imaginary norm twists, with a parallel result over CM fields. Theorem 1.2(b) contains the CM-descent equivalence we used and the uniform-sign case of our Theorem B. Liu’s results are more general.
 
-Our v1.0 (commit `7d8a7dff`) was public on 2026-11-29 at 02:33 UTC (9:33 p.m. EST on November 28). We recommend both the AxiomMath development and Liu’s paper to readers.
+On 2026-12-12 OpenAI added to its openai/math collection a manuscript dated 2026-12-11, *The extended Riemann hypothesis for Dedekind zeta functions*. It states, unconditionally, a proof of the extended Riemann hypothesis for the Dedekind zeta function of every number field (Theorem 1.1). Its Corollary 1.2 extends this to finite-order Hecke L-functions and Artin L-functions over any number field. If correct, it contains all of our results. [OpenAI’s manuscript](https://github.com/openai/math/blob/2c4c41b/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)
+
+Our v1.0 (commit `7d8a7dff`) was public on 2026-11-29 at 02:33 UTC (9:33 p.m. EST on November 28). We recommend the AxiomMath development, Liu’s paper and OpenAI’s manuscript to readers.
 
 ## 2. Method
 
